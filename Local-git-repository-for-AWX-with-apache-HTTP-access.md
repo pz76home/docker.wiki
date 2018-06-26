@@ -1,5 +1,5 @@
 In the below example I have appended the below to my /etc/httpd/conf/http.conf file.
-This is to server git repositories from /ansible/projects/
+This is to serve git repositories from /ansible/projects/
 
 **#/etc/httpd/conf/http.conf**
 
