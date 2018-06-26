@@ -4,10 +4,9 @@ This is to serve git repositories from /ansible/projects/
 
      
 
-**#/etc/httpd/conf/http.conf**
+       **#/etc/httpd/conf/http.conf**
 
 **Alias /ansible  "/ansible/projects/"**   
-
      **<Directory "/ansible/projects">**
     **AllowOverride All**
     **Options Indexes FollowSymLinks Includes MultiViews**
@@ -15,7 +14,8 @@ This is to serve git repositories from /ansible/projects/
 **</Directory>**
 **SetEnv GIT_PROJECT_ROOT /ansible/projects**
 **SetEnv GIT_HTTP_EXPORT_ALL**
-**ScriptAlias /git/ /usr/libexec/git-core/git-http-backend**        
+**ScriptAlias /git/ /usr/libexec/git-core/git-http-backend**         
+        
 
       
      
