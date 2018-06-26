@@ -32,6 +32,6 @@ PATH=$PATH:/usr/libexec/git-core
 
 The most important step is to have the web user (apache) aware of the repository and configuration.
 cd /ansible/projects/work/.git
-sudo -u apache git update-server-info  
+sudo -u apache git update-server-info   #This must be run after very git commit to update the apache users git repository
 
 
