@@ -1,9 +1,9 @@
 In the below example I have appended the below to my /etc/httpd/conf/http.conf file.  
 
 This is to serve git repositories from /ansible/projects/  
-      
-#/etc/httpd/conf/http.conf
 
+bc.      
+#/etc/httpd/conf/http.conf
 Alias /ansible  "/ansible/projects/"
 <Directory "/ansible/projects">
     AllowOverride All
@@ -14,10 +14,11 @@ SetEnv GIT_PROJECT_ROOT /ansible/projects
 SetEnv GIT_HTTP_EXPORT_ALL
 ScriptAlias /git/ /usr/libexec/git-core/git-http-backend
 
+
 Next step is to create a repository in "/ansible/projects/" called work.  
 git init /ansible/projects/work
-This will also create a .git directory and the full path being "/ansible/projects/work/.git"
-    
+This will also create a .git directory and the full path being "/ansible/projects/work/.git" 
+
 In my home ~/.bashrc file, I have added two git variables
 export GIT_WORK_TREE=/ansible/projects/work
 export GIT_DIR=/ansible/projects/work/.git
