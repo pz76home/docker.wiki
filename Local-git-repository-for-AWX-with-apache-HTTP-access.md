@@ -1,5 +1,8 @@
-In the below example I have appended the below to my /etc/httpd/conf/http.conf file.
-This is to serve git repositories from /ansible/projects/
+In the below example I have appended the below to my /etc/httpd/conf/http.conf file.  
+
+This is to serve git repositories from /ansible/projects/  
+
+     
 
 **#/etc/httpd/conf/http.conf**
 
@@ -12,10 +15,15 @@ This is to serve git repositories from /ansible/projects/
 **SetEnv GIT_PROJECT_ROOT /ansible/projects**
 **SetEnv GIT_HTTP_EXPORT_ALL**
 **ScriptAlias /git/ /usr/libexec/git-core/git-http-backend**
+      
+     
+Next step is to create a repository in "/ansible/projects/" called work.  
+ 
+     
 
-Next step is to create a repository in "/ansible/projects/" called work.
 **git init /ansible/projects/work**
 This will also create a .git directory and the full path being "/ansible/projects/work/.git"
+    
 
 In my home ~/.bashrc file, I have added two git variables
 **export GIT_WORK_TREE=/ansible/projects/work**
