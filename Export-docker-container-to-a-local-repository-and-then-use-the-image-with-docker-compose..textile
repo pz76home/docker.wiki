@@ -4,7 +4,7 @@ docker exec -it _container-id_ /bin/bash
 yum update 
 
 *#Export the running container to a tar file*
-docker export _container-id_ /export/awx_web_custom.tar
+docker export _container-id_ > /export/awx_web_custom.tar
 
 *#Import the tar file into a new image*
 cat /export/awx_web_custom.tar | docker import - localhost:5000/awx_web_custom:latest
