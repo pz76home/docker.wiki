@@ -1,0 +1,54 @@
+*#Make changes to your container*
+
+docker exec -it <container-id> /bin/bash
+yum update 
+
+*#Export the running container to a tar file*
+docker export <container-id> > /export/awx_web_custom.tar
+
+*#Import the tar file into a new image*
+cat /export/awx_web_custom.tar | docker import - localhost:5000/awx_web_custom:latest
+
+*#If the container complains of "no command specified" when you try and launch a container using the new image, inspect the original image to find a "Cmd" statement.*
+
+docker image inspect <image-id>
+
+*#Output below*
+<pre><code>
+   "Cmd": [
+                "/bin/sh",
+                "-c",
+                "/usr/bin/launch_awx.sh"
+</code></pre>
+
+*#If using docker-compose, edit the docker-compose.yaml file to include a command statement.*
+
+<pre><code>
+web:
+    image: localhost:5000/awx_web_aix:latest
+    depends_on:
+      - rabbitmq
+      - memcached
+      - postgres
+    ports:
+      - "8082:8052"
+    hostname: awxweb
+    user: root
+    restart: unless-stopped
+    command: /usr/bin/launch_awx.sh
+</code></pre>
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
