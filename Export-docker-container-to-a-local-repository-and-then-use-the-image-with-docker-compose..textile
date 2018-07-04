@@ -1,17 +1,17 @@
 *#Make changes to your container*
 
-docker exec -it "<container-id>" /bin/bash
+docker exec -it _container-id_ /bin/bash
 yum update 
 
 *#Export the running container to a tar file*
-docker export "<container-id>" > /export/awx_web_custom.tar
+docker export _container-id_ /export/awx_web_custom.tar
 
 *#Import the tar file into a new image*
 cat /export/awx_web_custom.tar | docker import - localhost:5000/awx_web_custom:latest
 
 *#If the container complains of "no command specified" when you try and launch a container using the new image, inspect the original image to find a "Cmd" statement.*
 
-docker image inspect <image-id>
+docker image inspect _image-id_
 
 *#Output below*
 <pre><code>
