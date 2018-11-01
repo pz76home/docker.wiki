@@ -4,7 +4,7 @@ Containers were not starting up properly.
 
 I had to change the storage type from overlay2 to devicemapper in /etc/sysconfig/docker-storage
 
-`DOCKER_STORAGE_OPTIONS="--storage-driver devicemapper "`
+DOCKER_STORAGE_OPTIONS="--storage-driver devicemapper "
 
 Then restart the docker service.
 
