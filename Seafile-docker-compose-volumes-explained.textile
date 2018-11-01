@@ -1,9 +1,11 @@
 I have three volumes configured
 
+<pre><code>
 volumes:
         - /data/seafile:/shared
         - /etc/letsencrypt:/etc/letsencrypt
         - /data/seafile/templates:/templates
+</code></pre>
 
 /shared is everything, configuration and database etc.
 
@@ -17,6 +19,7 @@ Also change the FILE_SERVER_ROOT in /data/seafile/seafile/conf/seahub_settings.p
 
 Example /data/seafile/templates/seafile.nginx.conf.template
 
+<pre><code>
 # -*- mode: nginx -*-
 # Auto generated at {{ current_timestr }}
 server {
@@ -78,4 +81,4 @@ server {
         root /opt/seafile/seafile-server-latest/seahub;
     }
 }
- 
+</code></pre>
