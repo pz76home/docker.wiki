@@ -1,6 +1,7 @@
 #/etc/docker/daemon.json
 
 #Change default bridge network, restart docker service.
+
 <pre><code>
 {
  "bip": "192.168.1.5/25",
