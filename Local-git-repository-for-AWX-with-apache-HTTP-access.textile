@@ -1,4 +1,4 @@
-__I no longer recommend this method, it's easier to create an ssh based repository as described here. https://github.com/pz76home/git/wiki/Create-Private-git-repository-with-ssh-access__
+I no longer recommend this method, it's easier to create an ssh based repository as described here. https://github.com/pz76home/git/wiki/Create-Private-git-repository-with-ssh-access
 
 In the below example I have appended the below to my /etc/httpd/conf/http.conf file.  
 
