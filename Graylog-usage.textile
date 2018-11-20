@@ -1,0 +1,40 @@
+Juniper RT_FLOW_SESSION_CREATE extractors to format session creation and NAT logs
+
+I have configured 4 extractors and GROK patterns and applied them to a "syslog UDP" input.
+
+RT_FLOW_SESSION_CREATE_NAT
+
+<pre><code>
+Condition
+Will only attempt to run if the message matches the regular expression (RT_FLOW_SESSION_CREATE.*source)
+Configuration
+grok_pattern: %{WORD:state}: session created %{IP:org_src_addr}/%{NUMBER:org_src_port}->%{IP:org_dst_addr}/%{NUMBER:org_dst_port} %{WORD:misc} (?<service_name>\b[\w\-]+\b) %{IP:nat_src_addr}/%{NUMBER:nat_src_port}->%{IP:nat_dst_addr}/%{NUMBER:nat_dst_port} %{WORD:misc} (?<NAT>\b[\w\-]+\b) (?<NAT_rule>\b[\w\-]+\b) (?<NAT_policy_name>\b[\w\-]+\b) (?<Dest_NAT>\b[\w\-]+\b) (?<NAT_rule>\b[\w\-]+\b) (?<Dest_NAT_rule_name>\b[\w\-]+\b) %{NUMBER:protocol_id} (?<policy>\b[\w\-]+\b) (?<src_zone>\b[\w\-]+\b) (?<dest_zone>\b[\w\-]+\b)
+</code></pre>
+
+RT_FLOW_SESSION_CREATE_DNAT
+
+<pre><code>
+Condition
+Will only attempt to run if the message includes the string N/A N/A destination rule
+Configuration
+grok_pattern: %{WORD:state}: session created %{IP:org_src_addr}/%{NUMBER:org_src_port}->%{IP:org_dst_addr}/%{NUMBER:org_dst_port} %{WORD:misc} (?<service_name>\b[\w\-]+\b) %{IP:nat_src_addr}/%{NUMBER:nat_src_port}->%{IP:nat_dst_addr}/%{NUMBER:nat_dst_port} %{WORD:misc} N/A N/A destination rule (?<NAT_rule>\b[\w\-]+\b) %{NUMBER:protocol_id} (?<policy>\b[\w\-]+\b) (?<src_zone>\b[\w\-]+\b) (?<dest_zone>\b[\w\-]+\b)
+</code></pre>
+
+RT_FLOW_SESSION_CREATE
+
+<pre><code>
+Condition
+Will only attempt to run if the message matches the regular expression (RT_FLOW_SESSION_CREATE.*N/A N/A N/A N/A)
+Configuration
+grok_pattern: %{WORD:state}: session created %{IP:src_addr}/%{NUMBER:src_port}->%{IP:dst_addr}/%{NUMBER:dst_port} %{WORD:misc} (?<service_name>\b[\w\-]+\b) %{IP:src_addr}/%{NUMBER:src_port}->%{IP:dst_addr}/%{NUMBER:dst_port} %{WORD:misc} N/A N/A N/A N/A %{NUMBER:protocol_id} (?<policy>\b[\w\-]+\b) (?<src_zone>\b[\w\-]+\b) (?<dest_zone>\b[\w\-]+\b)
+</code></pre>
+
+RT_FLOW_SESSION_CREATE_SNAT
+
+<pre><code>
+Condition
+Will only attempt to run if the message matches the regular expression (RT_FLOW_SESSION_CREATE.*source rule)
+Configuration
+grok_pattern: %{WORD:state}: session created %{IP:org_src_addr}/%{NUMBER:org_src_port}->%{IP:org_dst_addr}/%{NUMBER:org_dst_port} %{WORD:misc} (?<service_name>\b[\w\-]+\b) %{IP:nat_src_addr}/%{NUMBER:nat_src_port}->%{IP:nat_dst_addr}/%{NUMBER:nat_dst_port} %{WORD:misc} source rule (?<NAT_rule>\b[\w\-]+\b) N/A N/A %{NUMBER:protocol_id} (?<policy>\b[\w\-]+\b) (?<src_zone>\b[\w\-]+\b) (?<dest_zone>\b[\w\-]+\b)
+</code></pre>
+ 
