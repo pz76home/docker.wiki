@@ -38,6 +38,15 @@ Configuration
 grok_pattern: %{WORD:state}: session created %{IP:org_src_addr}/%{NUMBER:org_src_port}->%{IP:org_dst_addr}/%{NUMBER:org_dst_port} %{WORD:misc} (?<service_name>\b[\w\-]+\b) %{IP:nat_src_addr}/%{NUMBER:nat_src_port}->%{IP:nat_dst_addr}/%{NUMBER:nat_dst_port} %{WORD:misc} source rule (?<NAT_rule>\b[\w\-]+\b) N/A N/A %{NUMBER:protocol_id} (?<policy>\b[\w\-]+\b) (?<src_zone>\b[\w\-]+\b) (?<dest_zone>\b[\w\-]+\b)
 </code></pre>
  
+RT_FLOW_SESSION_DENY
+
+<pre><code>
+Condition
+Will only attempt to run if the message includes the string RT_FLOW_SESSION_DENY
+Configuration
+grok_pattern: %{WORD:state}: session denied %{IP:src_addr}/%{NUMBER:src_port}->%{IP:dst_addr}/%{NUMBER:dst_port} %{WORD:misc} (?<service_name>\b[\w\-]+\b) %{NUMBER:protocol_id}\(%{NUMBER:protocol_type}\) (?<policy>\b[\w\-]+\b) (?<src_zone>\b[\w\-]+\b) (?<dest_zone>\b[\w\-]+\b)
+</code></pre>
+
 Elasticsearch issues
 
 I found that Elasticsearch stops working at 85% disk capacity, was able to change this from a percentile value to a size value using an API call on the Elasticsearch server. This example will have the watermark at 1000mb free capacity.
