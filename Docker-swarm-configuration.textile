@@ -1,0 +1,13 @@
+This example has two nodes a manager and a worker.
+
+A prerequisite is that docker is installed and the dockerd service is running on both nodes
+
+I also recommend reading the networking information first to avoid IP subnet conflicts, especially regarding the docker_gwbridge interface. As this must be done before creating the swarm.
+https://docs.docker.com/network/overlay/
+
+On the manager node, run the below and it will present a token (keep note of this for the worker nodes to join)
+<pre><code>docker swarm init</code></pre>
+
+On the worker node, join the swarm using the token presented from the manager and the manager's IP address.
+<pre><code>docker swarm join --token SWMTKN-1-41k22pv8123456789022pv8 192.168.0.20:2377</code></pre>
+
