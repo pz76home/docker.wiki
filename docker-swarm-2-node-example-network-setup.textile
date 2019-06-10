@@ -1,0 +1,29 @@
+Configure the docker_gwbridge networks before the swarm is created.
+
+node1 (manager)
+
+<pre><code>docker network create \
+--subnet 10.10.2.0/24 \
+--opt com.docker.network.bridge.name=docker_gwbridge \
+--opt com.docker.network.bridge.enable_icc=false \
+--opt com.docker.network.bridge.enable_ip_masquerade=true \
+docker_gwbridge</code></pre>
+
+node2 (worker)
+
+<pre><code>docker network create \
+--subnet 10.20.5.0/24 \
+--opt com.docker.network.bridge.name=docker_gwbridge \
+--opt com.docker.network.bridge.enable_icc=false \
+--opt com.docker.network.bridge.enable_ip_masquerade=true \
+docker_gwbridge</code></pre>
+
+After creating the swarm, you can create networks for your stacks, E.g. A stack called application.
+
+<pre><code>docker network create \
+--driver overlay \
+--subnet 192.168.50.0/24 \
+--gateway 192.168.50.1 \
+application
+</code></pre>
+
